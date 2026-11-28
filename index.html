@@ -805,7 +805,8 @@ html{scroll-behavior:smooth}
   // If a question is added to the Google Form, add its entry number here.
   var GFORM_POST="https://docs.google.com/forms/d/e/1FAIpQLSdijr5HC0Q3fjHojsCJoZwnyFJFpQeIzxkheTxIP_oSWy3HDA/formResponse";
   var ENTRY={name:"entry.688083202", firm:"entry.1660099316", phone:"entry.437950993", email:"entry.1637886381",
-             state:"entry.1310891900", iam:"entry.1310105093", iuse:"entry.379453067", note:"entry.1700136270"};
+             state:"entry.1310891900", iam:"entry.1310105093", iuse:"entry.379453067", note:"entry.1700136270",
+             edition:"entry.1888070283"};
   var tf=document.getElementById("trialForm");
   if(tf){
     var $=function(n){return tf.elements[n];};
@@ -842,6 +843,7 @@ html{scroll-behavior:smooth}
       if(iam==="__other__"){ body.append(ENTRY.iam,"__other_option__"); body.append(ENTRY.iam+".other_option_response",$("iam_other").value.trim()||"Other"); }
       else if(iam){ body.append(ENTRY.iam,iam); }
       if(iuse) body.append(ENTRY.iuse,iuse);
+      body.append(ENTRY.edition,"India");
       btn.disabled=true; btn.textContent="Sending...";
       fetch(GFORM_POST,{method:"POST",mode:"no-cors",body:body}).then(done).catch(function(){
         btn.disabled=false; btn.innerHTML=BTN_HTML;
