@@ -254,7 +254,7 @@ html{scroll-behavior:smooth}
 .waqr img{width:94px;height:94px;border-radius:9px;background:#fff;padding:5px;display:block}
 .waqr span{display:block;font-size:12px;margin-top:6px;font-weight:600;color:#eaf7fa}
 .waqr a{color:inherit;text-decoration:none}
-#get .cta{align-items:start}
+#get .cta,#pilot .cta{align-items:start}
 .herocontact{margin-top:14px;font-size:13.5px;color:var(--ink-muted)}
 .herocontact a{color:var(--primary-hover);text-decoration:none;font-weight:600}
 .getform{max-width:760px;margin:0 auto}
@@ -332,6 +332,16 @@ html{scroll-behavior:smooth}
 .cta .btn-ghost:hover{background:rgba(255,255,255,.16)}
 .mods td:first-child{white-space:normal;min-width:200px}
 .shot img{height:auto}
+
+/* country switcher (India | UAE) - always visible, also on phones */
+.ctry{display:inline-flex;border:1px solid var(--primary-line);border-radius:999px;background:var(--surface);padding:3px;gap:2px;flex:none}
+.ctry a{font:600 13px/1 var(--font-sans);color:var(--ink-muted);text-decoration:none;padding:7px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ctry a:hover{color:var(--ink);background:var(--primary-soft)}
+.ctry a.on{background:var(--night);color:#fff}
+.ctry .new{font:700 9.5px/1 var(--font-sans);letter-spacing:.06em;background:#f5a524;color:#3b2500;padding:3px 5px;border-radius:4px}
+.ctry a.on .new{display:none}
+@media (max-width:820px){.bar nav{gap:10px}.ctry a{padding:7px 10px}}
+@media (max-width:420px){.bar .btn{padding:0 10px;font-size:13px}.ctry .new{display:none}.mark{font-size:16px}}
 </style>
 <!-- Analytics: Google Analytics 4 + Microsoft Clarity. Paste your two IDs below. -->
 <script>
@@ -365,6 +375,7 @@ html{scroll-behavior:smooth}
       <a class="link" href="#rules">2026 penalty rules</a>
       <a class="link" href="../uae-einvoice/">Free e-invoicing check</a>
       <a class="link" href="#faq">FAQ</a>
+      <span class="ctry" role="group" aria-label="Country"><a href="../">India</a><a class="on" href="./" aria-current="page">UAE</a></span>
       <a class="btn btn-primary" href="#pilot">Join the free pilot</a>
     </nav>
   </div>
@@ -378,7 +389,8 @@ html{scroll-behavior:smooth}
       <p class="lede">Divit Tally Automator UAE Edition reads your TallyPrime UAE company on your own computer. It stops the invoice rows that would fail e-invoicing, checks the input VAT you claim, tells you whether a mistake in a filed return needs a Voluntary Disclosure and what it will cost, and ties your Corporate Tax revenue to your VAT returns.</p>
       <div class="ctas">
         <a class="btn btn-wa" href="https://wa.me/919910591898?text=UAE%20PILOT%20-%20I%20would%20like%20to%20join%20the%20free%20pilot%20of%20Divit%20Tally%20Automator%20UAE%20Edition." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/></svg>Join the free pilot on WhatsApp</a>
-        <a class="btn btn-ghost" href="../uae-einvoice/">Try the free e-invoicing check</a>
+        <a class="btn btn-ghost" href="#pilot">Join with the form</a>
+        <a class="btn btn-ghost" href="../uae-einvoice/">Free e-invoicing check</a>
       </div>
       <p class="fine">In pilot with UAE accountants now. Pilot partners get a free licence.</p>
     </div>
@@ -523,23 +535,71 @@ html{scroll-behavior:smooth}
   </section>
 
   <section id="pilot">
-    <div class="cta">
-      <div>
-        <p class="eyebrow" style="color:var(--brand-cyan)">Free pilot &middot; UAE Edition</p>
-        <h2>Try it on one of your companies, free.</h2>
-        <p>We are working with a small group of UAE accountants and finance teams on TallyPrime before the full release. Pilot partners get a free licence and direct help on WhatsApp; in return, tell us what breaks and what is missing.</p>
-        <div class="ctas">
-          <a class="btn btn-wa" href="https://wa.me/919910591898?text=UAE%20PILOT%20-%20I%20would%20like%20to%20join%20the%20free%20pilot%20of%20Divit%20Tally%20Automator%20UAE%20Edition." target="_blank" rel="noopener">WhatsApp +91 99105 91898</a>
-          <a class="btn btn-ghost" href="mailto:dgitsllp@gmail.com?subject=UAE%20pilot%20-%20Divit%20Tally%20Automator">dgitsllp@gmail.com</a>
-        </div>
+    <div class="sec-head">
+      <p class="eyebrow">Free pilot &middot; UAE Edition</p>
+      <h2>Try it on one of your companies, free.</h2>
+      <p>We are working with a small group of UAE accountants and finance teams on TallyPrime before the full release. Pilot partners get a free licence and direct help on WhatsApp; in return, tell us what breaks and what is missing.</p>
+    </div>
+    <div class="cta" style="display:block;padding-top:32px">
+      <div class="getform">
+        <!-- PILOT FORM: same design and same Google Form as the India page. The edition goes into the note
+             ("Edition: UAE. ...") and the emirate into State, so the auto-reply can tell UAE leads apart. -->
+        <form id="trialForm" class="tform" novalidate>
+          <div id="tfields">
+            <div class="tform-head">
+              <span class="tform-badge">Free pilot &middot; free licence</span>
+              <h3>Join the free pilot</h3>
+              <p class="tsub">Takes 30 seconds. We reply on WhatsApp within one working day to set it up with you.</p>
+            </div>
+            <div class="tgrid">
+              <label class="tf" data-f="name"><span>Your name <i>*</i></span><input name="name" autocomplete="name" maxlength="80" placeholder="e.g. Ahmed Khan"><em class="terr">Please enter your name.</em></label>
+              <label class="tf"><span>Business / firm name</span><input name="firm" autocomplete="organization" maxlength="120" placeholder="e.g. Gulf Trading LLC"></label>
+              <label class="tf" data-f="phone"><span>WhatsApp number <i>*</i></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 050 123 4567 or +971 50 123 4567"><em class="terr">Please enter a valid mobile number (UAE or India, or with the country code).</em></label>
+              <label class="tf" data-f="email"><span>E-mail <i>*</i></span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="you@example.com"><em class="terr">Please enter a valid e-mail.</em></label>
+              <label class="tf" data-f="state"><span>Emirate / State <i>*</i></span><select name="state"><option value="">Select</option><optgroup label="UAE"><option>Abu Dhabi</option><option>Dubai</option><option>Sharjah</option><option>Ajman</option><option>Umm Al Quwain</option><option>Ras Al Khaimah</option><option>Fujairah</option></optgroup><optgroup label="India"><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></optgroup><optgroup label="Elsewhere"><option>Other country</option></optgroup></select><em class="terr">Please select your emirate or state.</em></label>
+              <fieldset class="tset" data-f="edition"><legend>Edition you need <i>*</i></legend><div class="chips"><label class="chip"><input type="radio" name="edition" value="UAE" checked><span>UAE</span></label><label class="chip"><input type="radio" name="edition" value="India"><span>India</span></label><label class="chip"><input type="radio" name="edition" value="Both"><span>Both</span></label></div></fieldset>
+              <fieldset class="tset full"><legend>I am a</legend><div class="chips"><label class="chip"><input type="radio" name="iam" value="Business owner"><span>Business owner</span></label><label class="chip"><input type="radio" name="iam" value="Accountant"><span>Accountant</span></label><label class="chip"><input type="radio" name="iam" value="Auditor"><span>Auditor</span></label><label class="chip"><input type="radio" name="iam" value="CA"><span>CA</span></label><label class="chip"><input type="radio" name="iam" value="Staff"><span>Staff</span></label><label class="chip"><input type="radio" name="iam" value="__other__"><span>Other</span></label></div>
+                <label class="tf tother" id="iamOther"><input name="iam_other" maxlength="80" placeholder="e.g. Finance manager, tax consultant"></label></fieldset>
+              <fieldset class="tset full"><legend>I use</legend><div class="chips"><label class="chip"><input type="radio" name="iuse" value="TallyPrime"><span>TallyPrime</span></label><label class="chip"><input type="radio" name="iuse" value="Tally ERP 9"><span>Tally ERP 9</span></label><label class="chip"><input type="radio" name="iuse" value="BUSY"><span>BUSY</span></label><label class="chip"><input type="radio" name="iuse" value="Not sure"><span>Not sure</span></label></div></fieldset>
+              <label class="tf full"><span>Anything you want to tell us?</span><textarea name="note" maxlength="1000" placeholder="e.g. Three companies on TallyPrime; e-invoicing data is our main worry."></textarea></label>
+              <label class="thp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <div class="tsubmit">
+              <button type="submit" class="btn btn-primary tbtn" id="tbtn"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Join the free pilot</button>
+              <p class="tfine">We use your details only to set up the pilot and help you. No spam.</p>
+            </div>
+            <div class="tmsg" id="tmsg" role="alert"></div>
+          </div>
+          <div class="tdone" id="tdone" role="status" aria-live="polite">
+            <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h3>Thank you<span id="tdName"></span>!</h3>
+            <p id="tdText">We have your request. A confirmation is on its way to <b id="tdEmail"></b>.</p>
+            <ol id="tdSteps">
+              <li>We message you on WhatsApp within one working day to agree a time.</li>
+              <li>A short call: we install the app and connect it to your TallyPrime UAE company.</li>
+              <li>You try it on your own books; your data stays on your computer.</li>
+            </ol>
+            <a class="btn btn-wa" href="https://wa.me/919910591898?text=UAE%20PILOT%20-%20I%20filled%20the%20pilot%20form%20on%20your%20website.">Rather talk now? WhatsApp us</a>
+          </div>
+        </form>
       </div>
-      <div class="req">
-        <ul>
-          <li><span>Software</span><span>TallyPrime with a UAE VAT company</span></li>
-          <li><span>Computer</span><span>Windows 10 or 11</span></li>
-          <li><span>Your data</span><span>Stays on your computer</span></li>
-          <li><span>Cost in the pilot</span><span>Free licence</span></li>
-        </ul>
+      <div class="getinfo">
+        <div class="req">
+          <ul>
+            <li><span>Software</span><span>TallyPrime with a UAE VAT company</span></li>
+            <li><span>Computer</span><span>Windows 10 or 11 (64-bit)</span></li>
+            <li><span>Your data</span><span>Stays on your computer</span></li>
+            <li><span>Cost in the pilot</span><span>Free licence</span></li>
+          </ul>
+        </div>
+        <div class="getcontact">
+          <p style="margin:14px 2px 2px;font-size:13px;color:#d7eef3">Prefer to talk? Scan to chat on WhatsApp, or tap a number:</p>
+          <div class="waqr">
+            <div><img src="../assets/qr-whatsapp.png" alt="WhatsApp +91 99105 91898"><span><a href="https://wa.me/919910591898?text=UAE%20PILOT">+91 99105 91898</a></span></div>
+            <div><img src="../assets/qr-whatsapp2.png" alt="WhatsApp +91 91366 09329"><span><a href="https://wa.me/919136609329?text=UAE%20PILOT">+91 91366 09329</a></span></div>
+          </div>
+          <p style="margin:12px 2px 0;font-size:13px"><a href="mailto:dgitsllp@gmail.com?subject=UAE%20pilot%20-%20Divit%20Tally%20Automator" style="color:#fff;font-weight:600">dgitsllp@gmail.com</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -569,5 +629,80 @@ html{scroll-behavior:smooth}
   </footer>
 </main>
 
+<script>
+(function(){
+  // Pilot form: same Google Form as the India trial form (same Sheet, auto-reply and alert).
+  // The edition is written at the start of the note ("Edition: UAE. ...") so the auto-reply sends the UAE pilot e-mail.
+  var GFORM_POST="https://docs.google.com/forms/d/e/1FAIpQLSdijr5HC0Q3fjHojsCJoZwnyFJFpQeIzxkheTxIP_oSWy3HDA/formResponse";
+  var ENTRY={name:"entry.688083202", firm:"entry.1660099316", phone:"entry.437950993", email:"entry.1637886381",
+             state:"entry.1310891900", iam:"entry.1310105093", iuse:"entry.379453067", note:"entry.1700136270"};
+  var EMIRATES=["Abu Dhabi","Dubai","Sharjah","Ajman","Umm Al Quwain","Ras Al Khaimah","Fujairah"];
+  var tf=document.getElementById("trialForm");
+  if(!tf) return;
+  var $=function(n){return tf.elements[n];};
+  var radio=function(n){var c=tf.querySelector('input[name="'+n+'"]:checked');return c?c.value:"";};
+  var otherBox=document.getElementById("iamOther");
+  tf.querySelectorAll('input[name="iam"]').forEach(function(x){x.addEventListener("change",function(){
+    var on=radio("iam")==="__other__"; otherBox.classList.toggle("on",on); if(on) $("iam_other").focus();
+  });});
+  // UAE mobile 05x xxx xxxx (or 5x xxx xxxx) -> +971; Indian 10-digit mobile -> +91; anything with + kept
+  var phoneNorm=function(v){var t=v.trim(), d=t.replace(/\D/g,"");
+    if(t.charAt(0)==="+") return (d.length>=8&&d.length<=15)?"+"+d:"";
+    if(d.indexOf("00")===0&&d.length>=10) return "+"+d.slice(2);
+    if(d.length===10&&d.indexOf("05")===0) return "+971"+d.slice(1);
+    if(d.length===9&&d.charAt(0)==="5") return "+971"+d;
+    if(d.length===12&&d.indexOf("971")===0) return "+"+d;
+    if(d.length===11&&d.charAt(0)==="0") d=d.slice(1);
+    if(d.length===12&&d.indexOf("91")===0) d=d.slice(2);
+    if(d.length===10&&/^[6-9]/.test(d)) return "+91"+d;
+    return "";};
+  var emailOk=function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());};
+  var checks={name:function(v){return v.trim().length>1;}, phone:function(v){return !!phoneNorm(v);}, email:emailOk, state:function(v){return !!v;}};
+  var mark=function(n){var box=tf.querySelector('[data-f="'+n+'"]'); var ok=checks[n]($(n).value); box.classList.toggle("bad",!ok); return ok;};
+  Object.keys(checks).forEach(function(n){ $(n).addEventListener("blur",function(){ if($(n).value) mark(n); });
+    $(n).addEventListener("input",function(){ var box=tf.querySelector('[data-f="'+n+'"]'); if(box.classList.contains("bad")) mark(n); }); });
+  // an Indian state picked -> suggest India / Both; an emirate -> UAE stays
+  $("state").addEventListener("change",function(){ var v=$("state").value;
+    if(v && EMIRATES.indexOf(v)<0 && v!=="Other country" && radio("edition")==="UAE"){ tf.querySelector('input[name="edition"][value="Both"]').checked=true; } });
+  var msg=document.getElementById("tmsg"), btn=document.getElementById("tbtn"), BTN_HTML=btn.innerHTML;
+  var done=function(ed){
+    document.getElementById("tdName").textContent=$("name").value.trim()?", "+$("name").value.trim().split(/\s+/)[0]:"";
+    document.getElementById("tdEmail").textContent=$("email").value.trim();
+    if(ed!=="UAE"){
+      document.getElementById("tdText").innerHTML=(ed==="India"?"Your India trial download link":"Your India trial download link (and our note on the UAE pilot)")+
+        ' is on its way to <b>'+$("email").value.trim().replace(/[<>&"]/g,"")+'</b>.';
+      if(ed==="India") document.getElementById("tdSteps").innerHTML="<li>Open the e-mail from <b>Divit Tally Automator</b> (check Promotions or Spam).</li><li>Download and run the setup.</li><li>Open TallyPrime on the same computer and start the app.</li>";
+    }
+    document.getElementById("tfields").style.display="none";
+    document.getElementById("tdone").classList.add("on");
+    document.getElementById("pilot").scrollIntoView({behavior:"smooth",block:"start"});
+    if(window.gtag) gtag("event","uae_pilot_form_submit",{edition:ed,transport_type:"beacon"});
+  };
+  tf.addEventListener("submit",function(e){
+    e.preventDefault(); msg.classList.remove("on");
+    var bad=Object.keys(checks).filter(function(n){return !mark(n);});
+    if(bad.length){ $(bad[0]).focus(); return; }
+    var ed=radio("edition")||"UAE";
+    if($("website").value){ done(ed); return; }              // a bot filled the hidden box
+    var st=$("state").value, body=new URLSearchParams();
+    body.append(ENTRY.name,$("name").value.trim());
+    if($("firm").value.trim()) body.append(ENTRY.firm,$("firm").value.trim());
+    body.append(ENTRY.phone,phoneNorm($("phone").value));
+    body.append(ENTRY.email,$("email").value.trim());
+    body.append(ENTRY.state, EMIRATES.indexOf(st)>=0 ? st+", UAE" : st);
+    var nt=$("note").value.trim(); body.append(ENTRY.note,"Edition: "+ed+"."+(nt?" "+nt:""));
+    var iam=radio("iam"), iuse=radio("iuse");
+    if(iam==="__other__"){ body.append(ENTRY.iam,"__other_option__"); body.append(ENTRY.iam+".other_option_response",$("iam_other").value.trim()||"Other"); }
+    else if(iam){ body.append(ENTRY.iam,iam); }
+    if(iuse) body.append(ENTRY.iuse,iuse);
+    btn.disabled=true; btn.textContent="Sending...";
+    fetch(GFORM_POST,{method:"POST",mode:"no-cors",body:body}).then(function(){done(ed);}).catch(function(){
+      btn.disabled=false; btn.innerHTML=BTN_HTML;
+      msg.innerHTML='Could not send just now. Please check your internet and try again, or <a href="https://wa.me/919910591898?text=UAE%20PILOT">message us on WhatsApp</a>.';
+      msg.classList.add("on");
+    });
+  });
+})();
+</script>
 </body>
 </html>
